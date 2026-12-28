@@ -1,0 +1,47 @@
+{
+  "name": "Turni",
+  "identifier": "io.github.nardiiiii.turni",
+  "apiVersion": "v2",
+  "subtitle": "Aggiornamenti di Turni",
+  "description": "Sorgente di Turni per SideInstaller, SideStore e AltStore.",
+  "iconURL": "https://raw.githubusercontent.com/nardiiiii/Turni/main/icon.png",
+  "website": "https://github.com/nardiiiii/Turni",
+  "sourceURL": "https://raw.githubusercontent.com/nardiiiii/Turni/main/turni.json",
+  "apps": [
+    {
+      "name": "Turni",
+      "bundleIdentifier": "app.turni",
+      "developerName": "nardiiiii",
+      "subtitle": "Calendario dei turni con sveglia",
+      "category": "utilities",
+      "version": "1.0.2",
+      "versionDate": "2026-12-28T13:16:08Z",
+      "versionDescription": "Nuovo identificativo dell'app. Per passare a questa versione esporta i dati dalla vecchia app e importali in quella nuova.",
+      "downloadURL": "https://github.com/nardiiiii/Turni/releases/download/v1.0.2/Turni.ipa",
+      "size": 1308305,
+      "localizedDescription": "Segna i turni, calcola ore e straordinari e programma la sveglia in base al turno. I dati restano sul dispositivo.",
+      "iconURL": "https://raw.githubusercontent.com/nardiiiii/Turni/main/icon.png",
+      "tintColor": "5E5CE6",
+      "screenshotURLs": [],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSAlarmKitUsageDescription": "Turni programma la sveglia in base al turno di ogni giorno."
+        }
+      },
+      "versions": [
+        {
+          "version": "1.0.2",
+          "buildVersion": "3",
+          "date": "2026-12-28T13:16:08Z",
+          "localizedDescription": "Nuovo identificativo dell'app. Per passare a questa versione esporta i dati dalla vecchia app e importali in quella nuova.",
+          "downloadURL": "https://github.com/nardiiiii/Turni/releases/download/v1.0.2/Turni.ipa",
+          "size": 1308305,
+          "sha256": "b86bda8705b97ab19c1a5a3546059f7a4d618e815cbbcd601207b6b8d9319e65",
+          "minOSVersion": "26.0"
+        }
+      ]
+    }
+  ],
+  "news": []
+}

@@ -1,0 +1,4 @@
+// Impostazioni comuni. Quelle personali stanno in Config/Local.xcconfig, escluso da git.
+// Per installare l'app su un iPhone crea quel file con il tuo team:
+//   DEVELOPMENT_TEAM = IL_TUO_TEAM_ID
+#include? "Local.xcconfig"

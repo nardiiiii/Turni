@@ -1,0 +1,10 @@
+*.xcodeproj/
+build/
+DerivedData/
+.DS_Store
+xcuserdata/
+
+# Impostazioni e dati personali
+Config/Local.xcconfig
+*.Shifter
+Turni backup*.json

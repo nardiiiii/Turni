@@ -14,11 +14,11 @@
       "developerName": "nardiiiii",
       "subtitle": "Calendario dei turni con sveglia",
       "category": "utilities",
-      "version": "1.0.2",
-      "versionDate": "2026-12-28T13:16:08Z",
-      "versionDescription": "Nuovo identificativo dell'app. Per passare a questa versione esporta i dati dalla vecchia app e importali in quella nuova.",
-      "downloadURL": "https://github.com/nardiiiii/Turni/releases/download/v1.0.2/Turni.ipa",
-      "size": 1308305,
+      "version": "1.0.3",
+      "versionDate": "2026-12-30T01:37:39Z",
+      "versionDescription": "Sveglia anche nei giorni di riposo e di ferie. Nuovo tipo Ferie già pronto. Scheda Sveglia più compatta: orario e interruttore su una sola riga.",
+      "downloadURL": "https://github.com/nardiiiii/Turni/releases/download/v1.0.3/Turni.ipa",
+      "size": 1312333,
       "localizedDescription": "Segna i turni, calcola ore e straordinari e programma la sveglia in base al turno. I dati restano sul dispositivo.",
       "iconURL": "https://raw.githubusercontent.com/nardiiiii/Turni/main/icon.png",
       "tintColor": "5E5CE6",
@@ -30,6 +30,16 @@
         }
       },
       "versions": [
+        {
+          "version": "1.0.3",
+          "buildVersion": "4",
+          "date": "2026-12-30T01:37:39Z",
+          "localizedDescription": "Sveglia anche nei giorni di riposo e di ferie. Nuovo tipo Ferie già pronto. Scheda Sveglia più compatta: orario e interruttore su una sola riga.",
+          "downloadURL": "https://github.com/nardiiiii/Turni/releases/download/v1.0.3/Turni.ipa",
+          "size": 1312333,
+          "sha256": "f2a98ce8b886ef44bb45695066e2165241ee780da65bde4b248a9c3b9a670481",
+          "minOSVersion": "26.0"
+        },
         {
           "version": "1.0.2",
           "buildVersion": "3",

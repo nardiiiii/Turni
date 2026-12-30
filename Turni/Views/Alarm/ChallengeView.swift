@@ -9,7 +9,9 @@ struct ChallengeView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var problem: MathProblem
     @State private var solvedCount = 0
-    @State private var typed = ""
+    @State private var choices: [Int]
+    /// Risposta appena toccata, finché non arriva il calcolo successivo.
+    @State private var picked: Int?
     @State private var errors = 0
     private let settings: AlarmSettings
 
@@ -17,7 +19,9 @@ struct ChallengeView: View {
         self.wake = wake
         let settings = AlarmCenter.shared.settings
         self.settings = settings
-        _problem = State(initialValue: .random(settings.operations, difficulty: settings.difficulty))
+        let problem = MathProblem.random(settings.operations, difficulty: settings.difficulty)
+        _problem = State(initialValue: problem)
+        _choices = State(initialValue: problem.choices())
     }
 
     var body: some View {
@@ -30,19 +34,13 @@ struct ChallengeView: View {
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
                     .accessibilityIdentifier("problem")
-                Text(typed.isEmpty ? "?" : typed)
-                    .font(.system(size: 44, weight: .semibold, design: .rounded))
-                    .foregroundStyle(typed.isEmpty ? .tertiary : .primary)
-                    .monospacedDigit()
-                    .frame(maxWidth: .infinity, minHeight: 72)
-                    .cardBackground()
-                    .accessibilityLabel(typed.isEmpty ? "Nessuna risposta" : "Risposta \(typed)")
-                Text(errors > 0 && typed.isEmpty ? "Risposta sbagliata: prova con questo." : " ")
+                Text(picked.map { $0 != problem.answer } ?? false ? "Risposta sbagliata" : "Tocca il risultato giusto")
                     .font(.subheadline)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(picked.map { $0 != problem.answer } ?? false ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
+                    .animation(nil, value: picked)
             }
             Spacer(minLength: 0)
-            keypad
+            answers
             if let wake, wake.snooze {
                 Button("Posticipa di \(settings.snoozeMinutes) minuti") {
                     Task { await AlarmCenter.shared.snooze(key: wake.key) }
@@ -77,62 +75,60 @@ struct ChallengeView: View {
         }
     }
 
-    private var keypad: some View {
-        Grid(horizontalSpacing: 10, verticalSpacing: 10) {
-            ForEach([[1, 2, 3], [4, 5, 6], [7, 8, 9]], id: \.self) { row in
-                GridRow { ForEach(row, id: \.self) { digit($0) } }
+    /// Tre pulsanti grandi, facili da toccare appena svegli.
+    private var answers: some View {
+        VStack(spacing: 12) {
+            ForEach(choices, id: \.self) { choice in
+                Button { answer(choice) } label: {
+                    Text("\(choice)")
+                        .font(.system(size: 34, weight: .semibold, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(color(of: choice) == nil ? AnyShapeStyle(.primary) : AnyShapeStyle(.white))
+                        .frame(maxWidth: .infinity, minHeight: 80)
+                        .background(color(of: choice) ?? Color(.secondarySystemGroupedBackground),
+                                    in: RoundedRectangle(cornerRadius: Style.innerRadius, style: .continuous))
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("choice")
             }
-            GridRow {
-                key("Cancella", systemImage: "delete.left") { typed = String(typed.dropLast()) }
-                    .disabled(typed.isEmpty)
-                digit(0)
-                key("Conferma", systemImage: "checkmark", prominent: true, action: confirm)
-                    .disabled(typed.isEmpty)
-            }
         }
+        .allowsHitTesting(picked == nil)
     }
 
-    private func digit(_ n: Int) -> some View {
-        Button { if typed.count < 6 { typed += "\(n)" } } label: {
-            Text("\(n)")
-                .font(.system(.title, design: .rounded, weight: .semibold))
-                .frame(maxWidth: .infinity, minHeight: 60)
-                .cardBackground(radius: Style.innerRadius)
-        }
-        .buttonStyle(.plain)
+    /// Dopo il tocco: verde la risposta giusta, rossa quella sbagliata.
+    private func color(of choice: Int) -> Color? {
+        guard let picked else { return nil }
+        if choice == problem.answer { return .green }
+        return choice == picked ? .red : nil
     }
 
-    private func key(_ label: String, systemImage: String, prominent: Bool = false,
-                     action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: systemImage)
-                .font(.title2.weight(.semibold))
-                .foregroundStyle(prominent ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
-                .frame(maxWidth: .infinity, minHeight: 60)
-                .background(prominent ? Color.accentColor : Color(.secondarySystemGroupedBackground),
-                            in: RoundedRectangle(cornerRadius: Style.innerRadius, style: .continuous))
+    private func answer(_ choice: Int) {
+        guard picked == nil else { return }
+        let isCorrect = choice == problem.answer
+        withAnimation(.snappy) {
+            picked = choice
+            if isCorrect { solvedCount += 1 } else { errors += 1 }
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel(label)
-    }
-
-    private func confirm() {
-        if Int(typed) == problem.answer {
-            solvedCount += 1
-            errors = 0
-        } else {
-            errors += 1
-        }
-        typed = ""
         if solvedCount >= settings.challengeCount {
             if let wake { AlarmCenter.shared.solved(key: wake.key) } else { dismiss() }
             return
         }
-        // Calcolo nuovo anche dopo un errore: non si può andare a tentativi.
+        Task {
+            // Dopo un errore la pausa è più lunga: non conviene toccare a caso.
+            try? await Task.sleep(for: .seconds(isCorrect ? 0.4 : 1.5))
+            withAnimation(.snappy) { nextProblem() }
+        }
+    }
+
+    /// Calcolo nuovo anche dopo un errore: non si può andare a tentativi.
+    private func nextProblem() {
         let previous = problem
         repeat {
             problem = .random(settings.operations, difficulty: settings.difficulty)
         } while problem == previous
+        choices = problem.choices()
+        picked = nil
     }
 }
 

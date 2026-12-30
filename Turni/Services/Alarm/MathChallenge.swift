@@ -62,6 +62,17 @@ struct MathProblem: Equatable {
         }
     }
 
+    /// Tre risposte in ordine casuale: una giusta e due sbagliate ma verosimili.
+    func choices() -> [Int] {
+        let offsets = switch operation {
+        case .addition, .subtraction: [1, 2, 10]
+        case .multiplication: [left, right, 10]
+        case .division: [1, 2, 3]
+        }
+        let wrong = Set(offsets.flatMap { [answer - $0, answer + $0] }).filter { $0 >= 0 && $0 != answer }
+        return (wrong.shuffled().prefix(2) + [answer]).shuffled()
+    }
+
     static func random(_ operations: Set<MathOperation>, difficulty: MathDifficulty) -> MathProblem {
         let operation = operations.randomElement() ?? .addition
         switch operation {

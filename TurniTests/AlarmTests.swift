@@ -68,6 +68,9 @@ struct AlarmTests {
             #expect(p.operation == operation)
             #expect(p.answer >= 0 && p.answer < 1_000_000)
             if operation == .division { #expect(p.left % p.right == 0) }
+            let choices = p.choices()
+            #expect(choices.count == 3 && Set(choices).count == 3)
+            #expect(choices.contains(p.answer) && choices.allSatisfy { $0 >= 0 })
         }
     }
 }

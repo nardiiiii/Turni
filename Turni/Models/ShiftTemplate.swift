@@ -52,6 +52,14 @@ final class ShiftTemplate {
         !isDayOff && startMinutes + durationMinutes > ShiftMath.minutesPerDay
     }
 
+    /// Inizio a cui si riferisce la sveglia; `nil` nei giorni liberi, che non hanno un orario.
+    var alarmStartMinutes: Int? { isDayOff ? nil : startMinutes }
+
+    /// Orario proposto quando si attiva la sveglia: un'ora prima del turno, alle 09:00 nei giorni liberi.
+    var defaultAlarmMinutes: Int {
+        isDayOff ? 9 * 60 : AlarmPlanner.wrap(startMinutes - 60)
+    }
+
     /// "06:00 – 14:00" oppure "Riposo"
     var timeRange: String {
         isDayOff ? "Giorno libero" : "\(ShiftMath.clock(startMinutes)) – \(ShiftMath.clock(endMinutes))"

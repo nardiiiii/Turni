@@ -45,7 +45,7 @@ struct DayDetailSheet: View {
                         }
                     }
 
-                    if let t = selected, !t.isDayOff, AlarmCenter.shared.settings.isEnabled {
+                    if let t = selected, AlarmCenter.shared.settings.isEnabled {
                         DayAlarmPicker(template: t, alarmOverride: $alarmOverride)
                     }
 
@@ -115,7 +115,7 @@ private struct DayAlarmPicker: View {
                 alarmOverride = switch new {
                 case .template: nil
                 case .off: ShiftEntry.alarmOff
-                case .custom: template.alarmMinutes ?? AlarmPlanner.wrap(template.startMinutes - 60)
+                case .custom: template.alarmMinutes ?? template.defaultAlarmMinutes
                 }
             }
         }
@@ -133,7 +133,7 @@ private struct DayAlarmPicker: View {
                 .pickerStyle(.segmented)
                 if let minutes = alarmOverride, minutes != ShiftEntry.alarmOff {
                     AlarmTimePicker(minutes: Binding { minutes } set: { alarmOverride = $0 },
-                                    startMinutes: template.startMinutes)
+                                    startMinutes: template.alarmStartMinutes)
                 }
             }
             .padding(14)

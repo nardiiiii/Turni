@@ -97,7 +97,19 @@ enum ShiftStore {
                           startMinutes: 22 * 60, endMinutes: 6 * 60, sortOrder: 2),
             ShiftTemplate(name: "Riposo", abbreviation: "R", colorName: "green",
                           isDayOff: true, sortOrder: 3),
+            vacation(sortOrder: 4),
         ]
         defaults.forEach(context.insert)
+    }
+
+    /// Aggiunge "Ferie" a chi usava l'app prima che fosse tra i tipi predefiniti.
+    static func addVacationIfMissing(in context: ModelContext) {
+        guard let all = try? context.fetch(FetchDescriptor<ShiftTemplate>()),
+              !all.contains(where: { $0.name.localizedCaseInsensitiveContains("ferie") }) else { return }
+        context.insert(vacation(sortOrder: (all.map(\.sortOrder).max() ?? -1) + 1))
+    }
+
+    private static func vacation(sortOrder: Int) -> ShiftTemplate {
+        ShiftTemplate(name: "Ferie", abbreviation: "F", colorName: "pink", isDayOff: true, sortOrder: sortOrder)
     }
 }

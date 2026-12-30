@@ -11,7 +11,7 @@ App iOS per segnare i turni di lavoro, contare ore e straordinari e far suonare 
 - **Calendario:** assegni i turni con un tocco; per ogni giorno puoi aggiungere nota, straordinario e un orario di sveglia diverso
 - **Rotazione:** ripete una sequenza di turni per tutto il periodo che scegli
 - **Riepilogo:** ore del mese e delle settimane, giorni lavorati e di riposo, straordinari e media per turno
-- **Sveglia:** segue il turno del giorno e suona anche in silenzioso; puoi posticiparla o dover risolvere dei calcoli per spegnerla
+- **Sveglia:** segue il turno del giorno, può suonare anche nei giorni di riposo o ferie e funziona anche in silenzioso; puoi posticiparla o dover risolvere dei calcoli per spegnerla
 - **Tipi di turno:** nome, sigla, colore, orario, pausa e giorni liberi, anche per i turni a cavallo della mezzanotte
 - **Backup:** esporta e importa tutti i dati in un solo file
 

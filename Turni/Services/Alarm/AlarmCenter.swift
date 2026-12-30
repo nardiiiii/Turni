@@ -200,7 +200,8 @@ final class AlarmCenter {
             let backups = settings.challengeEnabled && index < AlarmPlanner.wakesWithBackups
                 ? AlarmPlanner.backupCount : 0
             return Wake(key: String(Int(item.date.timeIntervalSince1970)),
-                        title: "\(template.name) · inizio \(ShiftMath.clock(template.startMinutes))",
+                        title: template.isDayOff ? template.name
+                            : "\(template.name) · inizio \(ShiftMath.clock(template.startMinutes))",
                         colorName: template.colorName, fireDate: item.date,
                         challenge: settings.challengeEnabled, snooze: settings.snoozeEnabled, backups: backups)
         }

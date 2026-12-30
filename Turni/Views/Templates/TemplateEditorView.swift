@@ -169,9 +169,13 @@ struct TemplateEditorView: View {
         t.name = name.trimmingCharacters(in: .whitespaces)
         t.abbreviation = abbreviation.trimmingCharacters(in: .whitespaces)
         t.colorName = colorName
-        // La sveglia mantiene lo stesso anticipo quando cambia l'inizio del turno.
         let shift = start - t.startMinutes
-        if shift != 0 {
+        if t.isDayOff != isDayOff {
+            // Tra turno e giorno libero l'orario della sveglia non ha più senso: si riparte da zero.
+            t.alarmMinutes = nil
+            for entry in t.entries ?? [] where entry.alarmOverride != nil { entry.alarmOverride = nil }
+        } else if !isDayOff, shift != 0 {
+            // La sveglia mantiene lo stesso anticipo quando cambia l'inizio del turno.
             if let alarm = t.alarmMinutes { t.alarmMinutes = AlarmPlanner.wrap(alarm + shift) }
             for entry in t.entries ?? [] {
                 if let alarm = entry.alarmOverride, alarm != ShiftEntry.alarmOff {

@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 import Testing
 @testable import Turni
 
@@ -32,9 +33,32 @@ struct AlarmTests {
         #expect(entry.alarmDate == date(1, 10, 5))
         entry.alarmOverride = ShiftEntry.alarmOff
         #expect(entry.alarmDate == nil)
-        entry.alarmOverride = nil
-        t.isDayOff = true
+    }
+
+    @Test @MainActor func svegliaNeiGiorniLiberi() {
+        let t = ShiftTemplate(name: "Riposo", abbreviation: "R", colorName: "green", isDayOff: true)
+        let entry = ShiftEntry(date: date(1, 10), template: t)
         #expect(entry.alarmDate == nil)
+        // Sempre nel giorno stesso, anche dopo l'orario di inizio salvato nel modello.
+        t.alarmMinutes = 1200
+        #expect(entry.alarmDate == date(1, 10, 20))
+        entry.alarmOverride = 540
+        #expect(entry.alarmDate == date(1, 10, 9))
+        entry.alarmOverride = ShiftEntry.alarmOff
+        #expect(entry.alarmDate == nil)
+    }
+
+    @Test @MainActor func ferieAggiunteUnaSolaVolta() throws {
+        let container = try ModelContainer(for: ShiftTemplate.self, ShiftEntry.self,
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let context = container.mainContext
+        context.insert(ShiftTemplate(name: "Mattina", abbreviation: "M", colorName: "orange", sortOrder: 5))
+        ShiftStore.addVacationIfMissing(in: context)
+        ShiftStore.addVacationIfMissing(in: context)
+        let added = try context.fetch(FetchDescriptor<ShiftTemplate>()).filter { $0.name == "Ferie" }
+        #expect(added.count == 1)
+        #expect(added.first?.isDayOff == true)
+        #expect(added.first?.sortOrder == 6)
     }
 
     @Test(arguments: MathDifficulty.allCases, MathOperation.allCases)

@@ -5,6 +5,7 @@ struct ContentView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("didSeedDefaults") private var didSeed = false
+    @AppStorage("didAddVacation") private var didAddVacation = false
     @State private var tab: AppTab = .today
     /// Aumenta quando si tocca di nuovo la scheda già aperta.
     @State private var calendarReselect = 0
@@ -75,6 +76,11 @@ struct ContentView: View {
                 tab = ["calendar": .calendar, "stats": .stats, "alarm": .alarm, "templates": .templates][args[i + 1]] ?? .today
             }
             #endif
+            if !didAddVacation {
+                // Una volta sola: se poi la elimini non torna.
+                if didSeed { ShiftStore.addVacationIfMissing(in: context) }
+                didAddVacation = true
+            }
             guard !didSeed else { return }
             ShiftStore.seedDefaultsIfNeeded(in: context)
             didSeed = true

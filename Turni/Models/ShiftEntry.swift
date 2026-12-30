@@ -31,11 +31,11 @@ final class ShiftEntry {
 
     var isWorkShift: Bool { template.map { !$0.isDayOff } ?? false }
 
-    /// Quando suona la sveglia di questo turno, se ne ha una.
+    /// Quando suona la sveglia di questo turno o giorno libero, se ne ha una.
     var alarmDate: Date? {
-        guard let t = template, !t.isDayOff, let minutes = alarmOverride ?? t.alarmMinutes,
+        guard let t = template, let minutes = alarmOverride ?? t.alarmMinutes,
               minutes != Self.alarmOff else { return nil }
-        return AlarmPlanner.fireDate(day: date, alarmMinutes: minutes, startMinutes: t.startMinutes)
+        return AlarmPlanner.fireDate(day: date, alarmMinutes: minutes, startMinutes: t.alarmStartMinutes)
     }
 
     var startDate: Date? {

@@ -14,8 +14,6 @@ struct AlarmView: View {
         let id: Date
     }
 
-    private var workTemplates: [ShiftTemplate] { templates.filter { !$0.isDayOff } }
-
     var body: some View {
         NavigationStack {
             Form {
@@ -71,24 +69,32 @@ struct AlarmView: View {
 
     private var templatesSection: some View {
         Section {
-            if workTemplates.isEmpty {
+            if templates.isEmpty {
                 Text("Crea prima un turno nella scheda Turni.").foregroundStyle(.secondary)
             }
-            ForEach(workTemplates) { TemplateAlarmRow(template: $0) }
+            ForEach(templates) { TemplateAlarmRow(template: $0) }
         } header: {
-            Text("Orario per turno")
+            Text("Turni e giorni liberi")
         } footer: {
-            Text("Nei giorni liberi non suona. Se sposti l'inizio di un turno, la sveglia si sposta con lui.")
+            Text("Riposo e ferie suonano solo nei giorni segnati nel calendario. Se sposti l'inizio di un turno, la sveglia si sposta con lui.")
         }
     }
 
     private var snoozeSection: some View {
         Section {
-            Toggle("Posticipa", isOn: $center.settings.snoozeEnabled.animation())
-            if center.settings.snoozeEnabled {
-                Picker("Durata", selection: $center.settings.snoozeMinutes) {
-                    ForEach(AlarmSettings.snoozeChoices, id: \.self) { Text("\($0) min").tag($0) }
+            HStack(spacing: 12) {
+                Text("Posticipa")
+                Spacer(minLength: 0)
+                if center.settings.snoozeEnabled {
+                    Picker("Durata del posticipo", selection: $center.settings.snoozeMinutes) {
+                        ForEach(AlarmSettings.snoozeChoices, id: \.self) { Text("\($0) min").tag($0) }
+                    }
+                    .labelsHidden()
+                    .fixedSize()
+                    .transition(.opacity)
                 }
+                Toggle("Posticipa", isOn: $center.settings.snoozeEnabled.animation(.snappy))
+                    .labelsHidden()
             }
         } footer: {
             if center.settings.snoozeEnabled, center.settings.challengeEnabled {
@@ -196,54 +202,81 @@ struct AlarmView: View {
     }
 }
 
+/// Turno, orario della sveglia e interruttore su un'unica riga.
 private struct TemplateAlarmRow: View {
     @Bindable var template: ShiftTemplate
 
+    /// La sveglia suona il giorno prima del turno (turni che iniziano di notte).
+    private var ringsDayBefore: Bool {
+        guard let minutes = template.alarmMinutes, let start = template.alarmStartMinutes else { return false }
+        return minutes > start
+    }
+
     var body: some View {
-        Toggle(isOn: Binding {
-            template.alarmMinutes != nil
-        } set: { on in
-            withAnimation {
-                template.alarmMinutes = on ? AlarmPlanner.wrap(template.startMinutes - 60) : nil
+        HStack(spacing: 12) {
+            ShiftBadge(template: template, size: 34)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(template.name)
+                Text(ringsDayBefore ? "Il giorno prima" : template.timeRange)
+                    .font(.caption)
+                    .foregroundStyle(ringsDayBefore ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
+                    .monospacedDigit()
             }
-        }) {
-            HStack(spacing: 12) {
-                ShiftBadge(template: template, size: 34)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(template.name)
-                    Text(template.timeRange).font(.caption).foregroundStyle(.secondary).monospacedDigit()
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            Spacer(minLength: 0)
+            if let minutes = template.alarmMinutes {
+                DatePicker("Orario sveglia \(template.name)",
+                           selection: clockBinding(Binding { minutes } set: { template.alarmMinutes = $0 }),
+                           displayedComponents: .hourAndMinute)
+                    .labelsHidden()
+                    .fixedSize()
+                    .transition(.opacity)
+            }
+            Toggle("Sveglia \(template.name)", isOn: Binding {
+                template.alarmMinutes != nil
+            } set: { on in
+                withAnimation(.snappy) {
+                    template.alarmMinutes = on ? template.defaultAlarmMinutes : nil
                 }
-            }
+            })
+            .labelsHidden()
         }
-        if let minutes = template.alarmMinutes {
-            AlarmTimePicker(minutes: Binding { minutes } set: { template.alarmMinutes = $0 },
-                            startMinutes: template.startMinutes)
-        }
+        .alignmentGuide(.listRowSeparatorLeading) { _ in 46 }
     }
 }
 
-/// Orario della sveglia, con l'anticipo rispetto all'inizio del turno.
+/// Minuti dalla mezzanotte come data, per i selettori dell'ora.
+private func clockBinding(_ minutes: Binding<Int>) -> Binding<Date> {
+    Binding {
+        let m = minutes.wrappedValue
+        return Calendar.app.date(bySettingHour: m / 60, minute: m % 60, second: 0, of: .now) ?? .now
+    } set: { date in
+        let c = Calendar.app.dateComponents([.hour, .minute], from: date)
+        minutes.wrappedValue = (c.hour ?? 0) * 60 + (c.minute ?? 0)
+    }
+}
+
+/// Orario della sveglia, con l'anticipo rispetto all'inizio del turno (assente nei giorni liberi).
 struct AlarmTimePicker: View {
     @Binding var minutes: Int
-    let startMinutes: Int
+    let startMinutes: Int?
 
     var body: some View {
-        DatePicker(selection: Binding {
-            Calendar.app.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: .now) ?? .now
-        } set: { date in
-            let c = Calendar.app.dateComponents([.hour, .minute], from: date)
-            minutes = (c.hour ?? 0) * 60 + (c.minute ?? 0)
-        }, displayedComponents: .hourAndMinute) {
+        DatePicker(selection: clockBinding($minutes), displayedComponents: .hourAndMinute) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Suona alle")
-                Text(leadText)
-                    .font(.caption)
-                    .foregroundStyle(minutes > startMinutes ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
+                if let startMinutes {
+                    Text(leadText(startMinutes))
+                        .font(.caption)
+                        .foregroundStyle(minutes > startMinutes ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
+                }
             }
         }
     }
 
-    private var leadText: String {
+    private func leadText(_ startMinutes: Int) -> String {
         let lead = AlarmPlanner.lead(alarmMinutes: minutes, startMinutes: startMinutes)
         if lead == 0 { return "All'inizio del turno" }
         return "\(ShiftMath.durationText(lead)) prima" + (minutes > startMinutes ? ", il giorno precedente" : "")

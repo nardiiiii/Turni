@@ -12,8 +12,9 @@ enum AlarmPlanner {
     static let expiry: TimeInterval = 3600
 
     /// Un orario successivo all'inizio del turno indica la sera prima (turno 00:30, sveglia 23:00).
-    static func fireDate(day: Date, alarmMinutes: Int, startMinutes: Int) -> Date? {
-        let base = alarmMinutes > startMinutes ? day.adding(days: -1) : day
+    /// Senza inizio (giorni liberi) suona sempre nel giorno stesso.
+    static func fireDate(day: Date, alarmMinutes: Int, startMinutes: Int?) -> Date? {
+        let base = startMinutes.map { alarmMinutes > $0 } ?? false ? day.adding(days: -1) : day
         return Calendar.app.date(bySettingHour: alarmMinutes / 60, minute: alarmMinutes % 60, second: 0, of: base)
     }
 

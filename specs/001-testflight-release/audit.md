@@ -69,6 +69,19 @@ Sveglia di prova sul simulatore iPhone 15 Pro (iOS 27.2), con tempi letti dai re
 
 B1, B2 e R1 sono risolti. Il simulatore non prova: pulsante stop, blocco schermo, silenzioso, tasti volume e chiusura dal selettore. Restano da verificare su iPhone reale (T015).
 
+### iPhone reale (riferito dal titolare, 2027-01-02)
+
+| Prova | Esito |
+|-------|-------|
+| Bloccato e in silenzioso | Suona |
+| Stop | Torna entro 30 s |
+| Blocco durante i calcoli | Torna |
+| Volume abbassato durante i calcoli | Resta basso; con il volume a zero subentra la sveglia di iOS |
+| Calcoli risolti | Smette |
+| Chiusura dal selettore, poi stop | Torna entrambe le volte |
+
+T015 è chiusa con la conferma del titolare. Prima del caricamento (T039) restano le 10 ripetizioni di SC-003 e SC-004 e le prove non riferite: calcoli disattivati e notifiche negate.
+
 ## Da verificare dal titolare
 
 - Iscrizione all'Apple Developer Program.

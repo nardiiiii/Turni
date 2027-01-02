@@ -63,7 +63,7 @@ description: "Attività per distribuire Turni con TestFlight"
 - [X] T012 [P] [US1] Creare `Turni/Views/StorageErrorView.swift` con spiegazione, Riprova e Assistenza, usando `Turni/Services/AppLinks.swift`
 - [X] T013 [US1] In `Turni/TurniApp.swift` sostituire `fatalError` con `StorageErrorView` e permettere un nuovo tentativo senza modificare i file dei dati
 - [X] T014 [US1] Eseguire quickstart.md sezioni 1, 2 e 5; controllare nella build Release che il manifesto sia incluso e `audio` assente; annotare l'esito in `specs/001-testflight-release/audit.md`
-- [ ] T015 [US1] TITOLARE: provare la sveglia su iPhone reale con quickstart.md sezione 3, compreso lo stop dopo la chiusura dal selettore; annotare l'esito in `specs/001-testflight-release/audit.md`
+- [X] T015 [US1] TITOLARE: provare la sveglia su iPhone reale con quickstart.md sezione 3, compreso lo stop dopo la chiusura dal selettore; annotare l'esito in `specs/001-testflight-release/audit.md`
 
 **Checkpoint**: l'app è conforme e la sveglia affidabile
 
@@ -123,7 +123,7 @@ description: "Attività per distribuire Turni con TestFlight"
 - [ ] T036 [P] Aggiornare `README.md` con TestFlight, privacy, assistenza e nuova procedura di versione
 - [ ] T037 Eseguire `scripts/pubblica.sh prepara` senza pubblicare e controllare `turni.json`, IPA e assenza di avvisi di scadenza (quickstart.md sezione 8)
 - [ ] T038 TITOLARE: verificare iscrizione all'Apple Developer Program, nome e identificativo; creare l'app in App Store Connect; se l'identificativo cambia, aggiornare `project.yml`, `Config/Info.plist`, `Turni/TurniApp.swift` e `scripts/deploy.sh`
-- [ ] T039 Eseguire `scripts/testflight.sh prepara` e correggere ogni errore o avviso (richiede T015, T038)
+- [ ] T039 Eseguire `scripts/testflight.sh prepara` e correggere ogni errore o avviso (richiede T015, T038 e le ripetizioni di SC-003 e SC-004)
 - [ ] T040 CONFERMA: eseguire `scripts/testflight.sh carica` e provare la build con il gruppo interno
 - [ ] T041 CONFERMA: inserire in App Store Connect i testi di `testflight/`, richiedere la revisione e attivare il link con il limite scelto
 - [ ] T042 TITOLARE: far seguire la guida ad almeno 3 tester esterni e registrare esito e data della build successiva in `specs/001-testflight-release/audit.md`

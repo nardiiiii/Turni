@@ -1,4 +1,4 @@
-# Specification Quality Checklist: Pubblicazione di Turni su App Store
+# Specification Quality Checklist: Distribuzione di Turni con TestFlight
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2027-01-02
@@ -32,5 +32,6 @@
 ## Notes
 
 - FR-003 chiarito il 2027-01-02: opzione B, solo squilli della sveglia di sistema.
+- Specifica rivalutata il 2027-01-02 dopo il passaggio a TestFlight.
 - I dettagli tecnici sono separati in audit.md.
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`

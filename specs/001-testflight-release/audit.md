@@ -1,19 +1,22 @@
-# Verifica dei requisiti App Store
+# Verifica dei requisiti per TestFlight
 
 **Data**: 2027-01-02 · **Codice**: `adfbb59` (app 1.0.4)
 
 Verifica sul codice, su una build Release non firmata e sul simulatore iPhone 15 Pro. Nessuna prova su iPhone reale, nessun accesso ad App Store Connect.
+
+La beta per tester esterni deve rispettare le App Review Guidelines (2.2), quindi i problemi sotto valgono anche per TestFlight.
 
 ## Bloccanti
 
 | # | Problema | Prova | Regola |
 |---|----------|-------|--------|
 | B1 | L'app rialza il volume al 70% mentre l'utente lo abbassa | `VolumeKeeper` in `Turni/Services/Alarm/Siren.swift` | 2.5.9: respinte le app che alterano i tasti del volume |
-| B2 | Manca il manifesto privacy, ma l'app usa UserDefaults | Nessun `PrivacyInfo.xcprivacy` nel progetto o nella build | Motivazione obbligatoria; CA92.1 (codice da confermare) è quella per dati usati solo dall'app |
+| B2 | Manca il manifesto privacy, ma l'app usa UserDefaults | Nessun `PrivacyInfo.xcprivacy` nel progetto o nella build | Motivazione obbligatoria; CA92.1, per dati usati solo dall'app |
 | B3 | Manca l'informativa privacy, nell'app e online | Nessun collegamento nel codice | 5.1.1(i) |
 | B4 | Manca una pagina di assistenza con contatto | Il README non indica contatti | 1.5 |
 | B5 | Manca il percorso di firma e invio | `scripts/pubblica.sh` produce solo un IPA non firmato | Necessario per il caricamento |
-| B6 | Mancano immagini e testi della scheda | `screenshotURLs` vuoto in `turni.json` | 2.1, 2.3 |
+| B6 | Mancano descrizione della beta e note per la revisione | Nessun testo nel progetto | Informazioni richieste per i tester esterni |
+| B7 | Nessun avviso prima della scadenza di 90 giorni | Nessun controllo nel codice | Requisito del progetto: evita sveglie mancate |
 
 ## Rischi in revisione
 
@@ -46,18 +49,21 @@ Verifica sul codice, su una build Release non firmata e sul simulatore iPhone 15
 
 - Iscrizione all'Apple Developer Program.
 - Disponibilità del nome "Turni" e dell'identificativo `app.turni`.
-- Stato di operatore commerciale (DSA).
+- Se App Store Connect chiede la dichiarazione DSA anche per TestFlight.
 - Prova della sveglia su iPhone reale.
 
-## Scadenze e immagini
+## Scadenze
 
-- Da aprile 2027: SDK 27 obbligatorio e immagini per iPhone Duo richieste alle app compilate con SDK 27.1 o successivo, quindi anche a Turni.
-- Immagini iPhone: 1179×2556 è tra i formati accettati ed è quello del simulatore iPhone 15 Pro. Nessuna trasparenza.
+- Ogni build TestFlight scade dopo 90 giorni.
+- Da aprile 2027 i caricamenti richiedono l'SDK 27: già soddisfatto.
+- Immagini e scheda App Store non servono per TestFlight.
 
 ## Fonti
 
 - https://developer.apple.com/news/upcoming-requirements/
 - https://developer.apple.com/app-store/submitting/
 - https://developer.apple.com/app-store/review/guidelines/
-- https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/
-- https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/
+- https://developer.apple.com/testflight/
+- https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/
+- https://developer.apple.com/help/app-store-connect/test-a-beta-version/provide-test-information/
+- https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/

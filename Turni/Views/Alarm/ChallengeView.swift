@@ -53,8 +53,8 @@ struct ChallengeView: View {
         .sensoryFeedback(.error, trigger: errors)
         .sensoryFeedback(.success, trigger: solvedCount)
         .onAppear {
-            // Il suono non dipende da questa schermata: continua anche in background.
-            if let wake, UIApplication.shared.applicationState != .background { Siren.shared.start(key: wake.key) }
+            // Suona solo ad app attiva: se non lo è ancora, parte appena lo diventa.
+            if let wake { Siren.shared.start(key: wake.key) }
         }
     }
 

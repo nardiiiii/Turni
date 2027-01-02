@@ -45,6 +45,30 @@ La beta per tester esterni deve rispettare le App Review Guidelines (2.2), quind
 - I comandi di sviluppo (`-demo`, `-tab`) sono esclusi dalla build Release.
 - Calcoli per spegnere la sveglia e relativo permesso notifiche sono facoltativi.
 
+## Esito della US1 (2027-01-02, versione 1.1.0 build 6)
+
+| Controllo | Esito |
+|-----------|-------|
+| Test automatici | 22 su 22 superati |
+| Build Release | Riuscita, non firmata |
+| Manifesto privacy nella build | Presente, `CA92.1` |
+| `UIBackgroundModes` | Solo `fetch` |
+| Dichiarazione sulla crittografia | Presente |
+| Residui di volume, audio in background, `fatalError` | Nessuno |
+| Archivio illeggibile | Schermata di errore, app aperta, file invariato; Riprova riapre i dati ripristinati |
+
+Sveglia di prova sul simulatore iPhone 15 Pro (iOS 27.2), con tempi letti dai registri di sistema:
+
+| Prova | Esito |
+|-------|-------|
+| Riserve senza interventi | Una ogni 30 s |
+| Calcoli aperti per 40 s | Suona l'app, nessuno squillo di sistema |
+| Uscita dai calcoli | Squillo dopo 11 s |
+| Chiusura improvvisa dell'app | Squillo dopo 21 s |
+| Calcoli risolti | Nessuno squillo per 75 s |
+
+B1, B2 e R1 sono risolti. Il simulatore non prova: pulsante stop, blocco schermo, silenzioso, tasti volume e chiusura dal selettore. Restano da verificare su iPhone reale (T015).
+
 ## Da verificare dal titolare
 
 - Iscrizione all'Apple Developer Program.

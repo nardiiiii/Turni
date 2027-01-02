@@ -4,28 +4,43 @@ import SwiftUI
 
 @main
 struct TurniApp: App {
-    private let container: ModelContainer
+    @State private var container: ModelContainer?
 
     init() {
-        do {
-            container = try ModelContainer(for: ShiftTemplate.self, ShiftEntry.self)
-        } catch {
-            fatalError("Impossibile aprire i dati: \(error)")
-        }
+        let opened = Self.openContainer()
+        _container = State(initialValue: opened)
         // Disponibile anche quando iOS avvia l'app in background per una sveglia.
-        AlarmCenter.shared.container = container
+        AlarmCenter.shared.container = opened
     }
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.locale, .it)
-                .environment(\.calendar, .app)
+            Group {
+                if let container {
+                    ContentView()
+                        .modelContainer(container)
+                } else {
+                    StorageErrorView(retry: retry)
+                }
+            }
+            .environment(\.locale, .it)
+            .environment(\.calendar, .app)
         }
-        .modelContainer(container)
         .backgroundTask(.appRefresh(AlarmRefresh.identifier)) {
             await AlarmRefresh.run()
         }
+    }
+
+    /// Riprova ad aprire il database; aggiorna le sveglie prima dello stato.
+    private func retry() {
+        guard let opened = Self.openContainer() else { return }
+        AlarmCenter.shared.container = opened
+        container = opened
+    }
+
+    /// Un errore non deve mai eliminare o sostituire i file dei dati.
+    private static func openContainer() -> ModelContainer? {
+        try? ModelContainer(for: ShiftTemplate.self, ShiftEntry.self)
     }
 }
 

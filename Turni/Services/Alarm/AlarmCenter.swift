@@ -149,7 +149,8 @@ final class AlarmCenter {
                 do {
                     var installed = wake
                     installed.ringIDs = try await schedule(
-                        wake, at: AlarmPlanner.ringDates(from: wake.fireDate, backups: wake.backups))
+                        wake, at: AlarmPlanner.ringDates(from: wake.fireDate, backups: wake.backups,
+                                                         fireDate: wake.fireDate))
                     let old = wakes.first { $0.key == wake.key }?.ringIDs ?? []
                     wakes.removeAll { $0.key == wake.key }
                     wakes.append(installed)
@@ -218,7 +219,8 @@ final class AlarmCenter {
                         snooze: settings.snoozeEnabled,
                         backups: settings.challengeEnabled ? AlarmPlanner.backupCount : 0)
         wakes.append(wake)
-        await replaceRings(key: wake.key, with: AlarmPlanner.ringDates(from: wake.fireDate, backups: wake.backups))
+        await replaceRings(key: wake.key, with: AlarmPlanner.ringDates(from: wake.fireDate, backups: wake.backups,
+                                                                       fireDate: wake.fireDate))
     }
 
     func snooze(key: String) async {
@@ -229,27 +231,18 @@ final class AlarmCenter {
         Siren.shared.stop()
         let backups = wakes[i].challenge ? AlarmPlanner.backupCount : 0
         refreshPending()
-        await replaceRings(key: key, with: AlarmPlanner.ringDates(from: date, backups: backups))
+        await replaceRings(key: key, with: AlarmPlanner.ringDates(from: date, backups: backups, fireDate: date))
     }
 
     /// Fa ripartire la sveglia tra poco, mantenendo le riserve successive.
     func ringAgain(key: String, after seconds: TimeInterval, backups: Int = AlarmPlanner.backupCount) async {
         let now = Date.now
         guard let wake = wakes.first(where: { $0.key == key }), wake.challenge, !wake.isExpired(at: now) else { return }
-        await replaceRings(key: key, with: AlarmPlanner.ringDates(from: now.addingTimeInterval(seconds),
-                                                                  backups: backups))
-    }
-
-    /// Ultimo squillo prima che l'app venga chiusa. Blocca per poco: dopo, il processo non esiste più.
-    func ringBeforeExit(_ wake: Wake) {
-        let id = UUID()
-        if let i = wakes.firstIndex(where: { $0.key == wake.key }) { wakes[i].ringIDs.append(id) }
-        let done = DispatchSemaphore(value: 0)
-        Task.detached {
-            try? await Self.install(wake, id: id, at: .now.addingTimeInterval(2))
-            done.signal()
-        }
-        _ = done.wait(timeout: .now() + 3)
+        let dates = AlarmPlanner.ringDates(from: now.addingTimeInterval(seconds), backups: backups,
+                                           fireDate: wake.fireDate)
+        // Nessuno squillo utile: restano quelli già programmati.
+        guard !dates.isEmpty else { return }
+        await replaceRings(key: key, with: dates)
     }
 
     func solved(key: String) {
@@ -273,8 +266,9 @@ final class AlarmCenter {
         do {
             let ids = try await schedule(wake, at: dates)
             defer { inFlight.subtract(ids) }
-            // Nel frattempo i calcoli potrebbero essere stati risolti.
-            guard let i = wakes.firstIndex(where: { $0.key == key }) else { return cancel(ids) }
+            // Nel frattempo i calcoli potrebbero essere stati risolti o la sveglia posticipata.
+            guard let i = wakes.firstIndex(where: { $0.key == key }), wakes[i].fireDate == wake.fireDate
+            else { return cancel(ids) }
             let old = wakes[i].ringIDs
             wakes[i].ringIDs = ids
             cancel(old)

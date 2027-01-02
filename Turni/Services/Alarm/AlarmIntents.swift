@@ -1,11 +1,10 @@
 import AppIntents
 import UIKit
 
-/// Stop di sistema premuto senza aver risolto i calcoli: il suono passa subito all'app, in background.
-/// Se iOS non lo permette, la sveglia riparte dopo pochi secondi.
+/// Stop di sistema premuto senza aver risolto i calcoli: lo squillo di sistema riparte tra poco, con le riserve.
 /// iOS non permette di togliere lo stop: anche lui, come Risolvi, prova ad aprire i calcoli.
-/// Il suono parte prima, così funziona anche col telefono bloccato.
-struct RingAgainIntent: LiveActivityIntent, AudioPlaybackIntent {
+/// Nessun suono dell'app: lo squillo di sistema basta anche col telefono bloccato.
+struct RingAgainIntent: LiveActivityIntent {
     static let title: LocalizedStringResource = "Ferma sveglia"
     static let isDiscoverable = false
     static let supportedModes: IntentModes = [.background, .foreground(.dynamic)]
@@ -19,10 +18,9 @@ struct RingAgainIntent: LiveActivityIntent, AudioPlaybackIntent {
         let center = AlarmCenter.shared
         center.refreshPending()
         guard center.pending?.key == key else { return .result() }
-        Siren.shared.start(key: key)
-        if !Siren.shared.isAudible { await center.ringAgain(key: key, after: 3) }
+        await center.ringAgain(key: key, after: AlarmPlanner.afterStop)
         if UIApplication.shared.applicationState != .active {
-            // Se l'app non si apre (telefono bloccato) restano il suono e la notifica; se si apre viene annullata.
+            // Se l'app non si apre (telefono bloccato) restano lo squillo e la notifica; se si apre viene annullata.
             ChallengeNotification.post(after: 3)
             try? await continueInForeground(alwaysConfirm: false)
         }

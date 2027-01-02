@@ -8,6 +8,37 @@ struct AlarmTests {
         Calendar.app.date(from: DateComponents(year: 2027, month: m, day: d, hour: h, minute: min))!
     }
 
+    @Test func tempiDegliSquilli() {
+        #expect(AlarmPlanner.backupInterval == 30)
+        #expect(AlarmPlanner.backupCount == 8)
+        #expect(AlarmPlanner.afterStop == 15)
+        #expect(AlarmPlanner.afterExit == 10)
+        #expect(AlarmPlanner.guardDelay == 25)
+        #expect(AlarmPlanner.guardRefresh == 10)
+        let start = date(1, 10, 5)
+        let dates = AlarmPlanner.ringDates(from: start, backups: 8, fireDate: start)
+        #expect(dates.count == 9)
+        #expect(zip(dates, dates.dropFirst()).allSatisfy { $1.timeIntervalSince($0) == 30 })
+    }
+
+    @Test func nessunoSquilloOltreUnOra() {
+        let fire = date(1, 10, 5)
+        let offsets = AlarmPlanner.ringDates(from: fire.addingTimeInterval(3500), backups: 8, fireDate: fire)
+            .map { $0.timeIntervalSince(fire) }
+        #expect(offsets == [3500, 3530, 3560, 3590])
+        #expect(AlarmPlanner.ringDates(from: fire.addingTimeInterval(3600), backups: 8, fireDate: fire)
+            == [fire.addingTimeInterval(3600)])
+        #expect(AlarmPlanner.ringDates(from: fire.addingTimeInterval(3601), backups: 8, fireDate: fire).isEmpty)
+    }
+
+    @Test func limiteDopoIlPosticipo() {
+        let fire = date(1, 10, 5)
+        // Posticipata di 9 minuti: il limite di un'ora si conta dalla nuova sveglia.
+        let snoozed = fire.addingTimeInterval(540)
+        #expect(AlarmPlanner.ringDates(from: snoozed.addingTimeInterval(3590), backups: 8, fireDate: snoozed)
+            == [snoozed.addingTimeInterval(3590)])
+    }
+
     @Test func svegliaStessoGiorno() {
         #expect(AlarmPlanner.fireDate(day: date(1, 10), alarmMinutes: 285, startMinutes: 360) == date(1, 10, 4, 45))
         #expect(AlarmPlanner.fireDate(day: date(1, 10), alarmMinutes: 1230, startMinutes: 1320) == date(1, 10, 20, 30))

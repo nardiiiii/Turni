@@ -26,7 +26,7 @@ description: "Attività per distribuire Turni con TestFlight"
 
 **Purpose**: una sola fonte per versione e build
 
-- [ ] T001 Impostare versione 1.1.0 e build 6 in `project.yml`, secondo data-model.md `Versione.MARKETING_VERSION` e data-model.md `Versione.CURRENT_PROJECT_VERSION`; rigenerare con `xcodegen` e verificare che i 19 test attuali passino
+- [X] T001 Impostare versione 1.1.0 e build 6 in `project.yml`, secondo data-model.md `Versione.MARKETING_VERSION` e data-model.md `Versione.CURRENT_PROJECT_VERSION`; rigenerare con `xcodegen` e verificare che i 19 test attuali passino
 
 ---
 
@@ -34,7 +34,7 @@ description: "Attività per distribuire Turni con TestFlight"
 
 **Purpose**: indirizzi pubblici usati da più storie
 
-- [ ] T002 Creare `Turni/Services/AppLinks.swift` con gli indirizzi di privacy e assistenza di contracts/testflight-info.md e quello per aprire TestFlight
+- [X] T002 Creare `Turni/Services/AppLinks.swift` con gli indirizzi di privacy e assistenza di contracts/testflight-info.md e quello per aprire TestFlight
 
 **Checkpoint**: le storie possono iniziare
 
@@ -48,21 +48,21 @@ description: "Attività per distribuire Turni con TestFlight"
 
 ### Tests for User Story 1
 
-- [ ] T003 [US1] Aggiungere in `TurniTests/AlarmTests.swift` test, inizialmente falliti, su intervallo di 30 secondi, 8 riserve, primo squillo dopo 15 o 10 secondi e nessuno squillo oltre il limite di data-model.md `Wake.ringIDs`, anche dopo un posticipo
+- [X] T003 [US1] Aggiungere in `TurniTests/AlarmTests.swift` test, inizialmente falliti, su intervallo di 30 secondi, 8 riserve, primo squillo dopo 15 o 10 secondi e nessuno squillo oltre il limite di data-model.md `Wake.ringIDs`, anche dopo un posticipo
 
 ### Implementation for User Story 1
 
-- [ ] T004 [US1] Aggiornare `Turni/Services/Alarm/AlarmPlanner.swift` con i tempi di contracts/alarm-behavior.md e con un limite in `ringDates` calcolato da data-model.md `Wake.fireDate`
-- [ ] T005 [US1] In `Turni/Services/Alarm/AlarmCenter.swift` applicare il limite a programmazione, posticipo e `ringAgain`; eliminare `ringBeforeExit` e mantenere l'ordine "prima i nuovi squilli, poi annulla i vecchi" di data-model.md `Wake.ringIDs`
-- [ ] T006 [US1] In `Turni/Services/Alarm/Siren.swift` eliminare `VolumeKeeper`, MediaPlayer e `willTerminate`; suonare solo ad app attiva; rinnovare lo squillo di guardia solo se il suono è udibile; all'uscita fermare il suono e riprogrammare dopo 10 secondi dentro `BackgroundWork`
-- [ ] T007 [US1] In `Turni/Services/Alarm/AlarmIntents.swift` togliere `AudioPlaybackIntent` e l'avvio della sirena da `RingAgainIntent`; riprogrammare dopo 15 secondi, inviare una sola notifica e tentare ancora l'apertura dei calcoli
-- [ ] T008 [P] [US1] In `Turni/Views/Alarm/ChallengeView.swift` avviare il suono solo con l'app attiva
-- [ ] T009 [P] [US1] In `Turni/Views/Alarm/AlarmView.swift` mostrare il testo di contracts/alarm-behavior.md anche con i calcoli spenti
-- [ ] T010 [US1] In `Config/Info.plist` togliere `audio` da `UIBackgroundModes`, mantenendo `fetch`, e aggiungere `ITSAppUsesNonExemptEncryption` falso
-- [ ] T011 [P] [US1] Creare `Turni/PrivacyInfo.xcprivacy` come deciso in research.md, sezione 3
-- [ ] T012 [P] [US1] Creare `Turni/Views/StorageErrorView.swift` con spiegazione, Riprova e Assistenza, usando `Turni/Services/AppLinks.swift`
-- [ ] T013 [US1] In `Turni/TurniApp.swift` sostituire `fatalError` con `StorageErrorView` e permettere un nuovo tentativo senza modificare i file dei dati
-- [ ] T014 [US1] Eseguire quickstart.md sezioni 1, 2 e 5; controllare nella build Release che il manifesto sia incluso e `audio` assente; annotare l'esito in `specs/001-testflight-release/audit.md`
+- [X] T004 [US1] Aggiornare `Turni/Services/Alarm/AlarmPlanner.swift` con i tempi di contracts/alarm-behavior.md e con un limite in `ringDates` calcolato da data-model.md `Wake.fireDate`
+- [X] T005 [US1] In `Turni/Services/Alarm/AlarmCenter.swift` applicare il limite a programmazione, posticipo e `ringAgain`; eliminare `ringBeforeExit` e mantenere l'ordine "prima i nuovi squilli, poi annulla i vecchi" di data-model.md `Wake.ringIDs`
+- [X] T006 [US1] In `Turni/Services/Alarm/Siren.swift` eliminare `VolumeKeeper`, MediaPlayer e `willTerminate`; suonare solo ad app attiva; rinnovare lo squillo di guardia solo se il suono è udibile; all'uscita fermare il suono e riprogrammare dopo 10 secondi dentro `BackgroundWork`
+- [X] T007 [US1] In `Turni/Services/Alarm/AlarmIntents.swift` togliere `AudioPlaybackIntent` e l'avvio della sirena da `RingAgainIntent`; riprogrammare dopo 15 secondi, inviare una sola notifica e tentare ancora l'apertura dei calcoli
+- [X] T008 [P] [US1] In `Turni/Views/Alarm/ChallengeView.swift` avviare il suono solo con l'app attiva
+- [X] T009 [P] [US1] In `Turni/Views/Alarm/AlarmView.swift` mostrare il testo di contracts/alarm-behavior.md anche con i calcoli spenti
+- [X] T010 [US1] In `Config/Info.plist` togliere `audio` da `UIBackgroundModes`, mantenendo `fetch`, e aggiungere `ITSAppUsesNonExemptEncryption` falso
+- [X] T011 [P] [US1] Creare `Turni/PrivacyInfo.xcprivacy` come deciso in research.md, sezione 3
+- [X] T012 [P] [US1] Creare `Turni/Views/StorageErrorView.swift` con spiegazione, Riprova e Assistenza, usando `Turni/Services/AppLinks.swift`
+- [X] T013 [US1] In `Turni/TurniApp.swift` sostituire `fatalError` con `StorageErrorView` e permettere un nuovo tentativo senza modificare i file dei dati
+- [X] T014 [US1] Eseguire quickstart.md sezioni 1, 2 e 5; controllare nella build Release che il manifesto sia incluso e `audio` assente; annotare l'esito in `specs/001-testflight-release/audit.md`
 - [ ] T015 [US1] TITOLARE: provare la sveglia su iPhone reale con quickstart.md sezione 3, compreso lo stop dopo la chiusura dal selettore; annotare l'esito in `specs/001-testflight-release/audit.md`
 
 **Checkpoint**: l'app è conforme e la sveglia affidabile

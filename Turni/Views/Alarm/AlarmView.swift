@@ -127,9 +127,7 @@ struct AlarmView: View {
                 Button("Prova i calcoli") { tryingChallenge = true }
             }
         } footer: {
-            if center.settings.challengeEnabled {
-                Text("Continua a suonare anche se premi stop, esci dall'app o blocchi il telefono, e una notifica ti riporta ai calcoli. Se chiudi l'app riparte entro pochi secondi. Si arrende dopo un'ora.")
-            }
+            Text("Per spegnere la sveglia dovrai risolvere dei calcoli. Se premi stop, blocchi il telefono o chiudi l'app, torna a suonare dopo pochi secondi. Si arrende dopo un'ora.")
         }
     }
 

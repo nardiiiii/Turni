@@ -150,7 +150,7 @@ nonisolated struct BackupDocument: FileDocument {
     }
 }
 
-/// Menu con "Esporta dati" e "Importa dati".
+/// Menu con esportazione e importazione dei dati, privacy e assistenza.
 struct BackupMenu: View {
     @Environment(\.modelContext) private var context
     @AppStorage(Backup.statsOrderKey) private var statsOrder = ""
@@ -167,10 +167,13 @@ struct BackupMenu: View {
         Menu {
             Button("Esporta dati", systemImage: "square.and.arrow.up", action: export)
             Button("Importa dati", systemImage: "square.and.arrow.down") { importing = true }
+            Divider()
+            Link(destination: AppLinks.privacy) { Label("Privacy", systemImage: "hand.raised") }
+            Link(destination: AppLinks.support) { Label("Assistenza", systemImage: "questionmark.circle") }
         } label: {
             Image(systemName: "ellipsis")
         }
-        .accessibilityLabel("Esporta o importa i dati")
+        .accessibilityLabel("Dati, privacy e assistenza")
         .fileExporter(isPresented: $exporting, document: document, contentType: .json,
                       defaultFilename: "Turni backup") { result in
             switch result {

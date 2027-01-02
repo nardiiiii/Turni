@@ -7,10 +7,10 @@ Testi in `testflight/`, in italiano.
 | Nome dell'app | "Turni" o "Turni: calendario e sveglia" | Disponibilità da verificare |
 | Descrizione della beta | Obbligatoria per i tester esterni | Da scrivere |
 | Cosa provare | Sveglia, stop, calcoli, aggiornamento | Da scrivere |
-| Email per i commenti | Visibile ai tester | Scelta del titolare |
+| Email per i commenti e l'assistenza | `supporto@notifyapp.it`, indicata come "Assistenza di Turni" | Approvata il 2027-01-02 |
 | Contatti per la revisione | Solo in App Store Connect, mai nel repository | Inserisce il titolare |
 | URL privacy | `https://nardiiiii.github.io/Turni/privacy.html` | Attivo dopo GitHub Pages |
-| Limite del link | Proposta: 50 | Scelta del titolare |
+| Limite del link | 50 tester | Approvato il 2027-01-02 |
 
 Immagini e scheda App Store non servono.
 
@@ -21,6 +21,7 @@ Immagini e scheda App Store non servono.
 - TestFlight è gestito da Apple e può fornire allo sviluppatore dati sui tester, arresti anomali e commenti inviati.
 - I backup del dispositivo possono includere i dati dell'app; il file esportato non è protetto da password.
 - Come eliminare i dati e revocare i permessi.
+- Titolare del trattamento: Offcenter SRL (approvato il 2027-01-02).
 - Contatto e data di aggiornamento.
 
 ## Note per la revisione

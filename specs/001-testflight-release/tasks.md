@@ -101,13 +101,13 @@ description: "Attività per distribuire Turni con TestFlight"
 
 ### Implementation for User Story 3
 
-- [ ] T024 [US3] TITOLARE: scegliere il contatto pubblico e il limite del link; registrare le scelte in `specs/001-testflight-release/contracts/testflight-info.md`
-- [ ] T025 [P] [US3] Creare `docs/privacy.html` con i contenuti di contracts/testflight-info.md e il contatto approvato in T024
-- [ ] T026 [P] [US3] Creare `docs/assistenza.html` con il contatto approvato in T024 e le risposte su permessi, aggiornamento e versione scaduta
-- [ ] T027 [P] [US3] Creare `docs/guida.html` con i 7 punti della guida in contracts/testflight-info.md
-- [ ] T028 [US3] Creare `docs/index.html` con presentazione e collegamenti alle tre pagine
-- [ ] T029 [P] [US3] Aggiungere Privacy e Assistenza al menu in `Turni/Services/Backup.swift`, aggiornando l'etichetta di accessibilità del menu
-- [ ] T030 [P] [US3] Scrivere `testflight/descrizione.md`, `testflight/novita.md` e `testflight/note-revisione.md` secondo contracts/testflight-info.md, senza contatti personali
+- [X] T024 [US3] TITOLARE: scegliere il contatto pubblico e il limite del link; registrare le scelte in `specs/001-testflight-release/contracts/testflight-info.md`
+- [X] T025 [P] [US3] Creare `docs/privacy.html` con i contenuti di contracts/testflight-info.md e il contatto approvato in T024
+- [X] T026 [P] [US3] Creare `docs/assistenza.html` con il contatto approvato in T024 e le risposte su permessi, aggiornamento e versione scaduta
+- [X] T027 [P] [US3] Creare `docs/guida.html` con i 7 punti della guida in contracts/testflight-info.md
+- [X] T028 [US3] Creare `docs/index.html` con presentazione e collegamenti alle tre pagine
+- [X] T029 [P] [US3] Aggiungere Privacy e Assistenza al menu in `Turni/Services/Backup.swift`, aggiornando l'etichetta di accessibilità del menu
+- [X] T030 [P] [US3] Scrivere `testflight/descrizione.md`, `testflight/novita.md` e `testflight/note-revisione.md` secondo contracts/testflight-info.md, senza contatti personali
 - [ ] T031 [US3] CONFERMA: fare il push e attivare GitHub Pages dalla cartella `docs/`; verificare le pagine senza accesso
 - [ ] T032 [US3] Eseguire quickstart.md sezione 4 e annotare l'esito in `specs/001-testflight-release/audit.md`
 

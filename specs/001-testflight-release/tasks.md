@@ -77,17 +77,17 @@ description: "Attività per distribuire Turni con TestFlight"
 
 ### Tests for User Story 2
 
-- [ ] T016 [P] [US2] Creare `TurniTests/BetaExpiryTests.swift` con test, inizialmente falliti, per 15, 14, 7, 2 e 0 giorni, data assente, data non valida e avvisi già passati
+- [X] T016 [P] [US2] Creare `TurniTests/BetaExpiryTests.swift` con test, inizialmente falliti, per 15, 14, 7, 2 e 0 giorni, data assente, data non valida e avvisi già passati
 
 ### Implementation for User Story 2
 
-- [ ] T017 [US2] Aggiungere in `Config/Info.plist` la data della beta, letta da un'impostazione di build vuota per default in `project.yml`
-- [ ] T018 [US2] Creare `Turni/Services/BetaExpiry.swift` con il calcolo di data-model.md `Scadenza della beta.Data di creazione`, data-model.md `Scadenza della beta.Scadenza` e data-model.md `Scadenza della beta.Avvisi`
-- [ ] T019 [US2] Aggiungere in `Turni/Services/BetaExpiry.swift` le notifiche alle 18:00 con il testo di contracts/beta-expiry.md, sostituendo quelle della versione precedente
-- [ ] T020 [US2] In `Turni/TurniApp.swift` riprogrammare gli avvisi all'avvio e nel rinnovo in background, anche con la sveglia automatica spenta
-- [ ] T021 [P] [US2] In `Turni/Views/Today/TodayView.swift` mostrare da 14 giorni prima data, istruzioni e pulsante per TestFlight; con notifiche negate, invitare a consentirle
-- [ ] T022 [P] [US2] In `Turni/Views/Alarm/AlarmView.swift` chiedere nella beta il permesso notifiche quando si attiva la sveglia, spiegandone il motivo e senza bloccare nulla se negato
-- [ ] T023 [US2] Eseguire quickstart.md sezione 6 sul simulatore iPhone 15 Pro e annotare l'esito in `specs/001-testflight-release/audit.md`
+- [X] T017 [US2] Aggiungere in `Config/Info.plist` la data della beta, letta da un'impostazione di build vuota per default in `project.yml`
+- [X] T018 [US2] Creare `Turni/Services/BetaExpiry.swift` con il calcolo di data-model.md `Scadenza della beta.Data di creazione`, data-model.md `Scadenza della beta.Scadenza` e data-model.md `Scadenza della beta.Avvisi`
+- [X] T019 [US2] Aggiungere in `Turni/Services/BetaExpiry.swift` le notifiche alle 18:00 con il testo di contracts/beta-expiry.md, sostituendo quelle della versione precedente
+- [X] T020 [US2] In `Turni/TurniApp.swift` riprogrammare gli avvisi all'avvio e nel rinnovo in background, anche con la sveglia automatica spenta
+- [X] T021 [P] [US2] In `Turni/Views/Today/TodayView.swift` mostrare da 14 giorni prima data, istruzioni e pulsante per TestFlight; con notifiche negate, invitare a consentirle
+- [X] T022 [P] [US2] In `Turni/Views/Alarm/AlarmView.swift` chiedere nella beta il permesso notifiche quando si attiva la sveglia, spiegandone il motivo e senza bloccare nulla se negato
+- [X] T023 [US2] Eseguire quickstart.md sezione 6 sul simulatore iPhone 15 Pro e annotare l'esito in `specs/001-testflight-release/audit.md`
 
 **Checkpoint**: nessuna scadenza silenziosa
 

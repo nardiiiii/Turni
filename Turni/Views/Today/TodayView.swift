@@ -1,6 +1,7 @@
 import Combine
 import SwiftData
 import SwiftUI
+import UserNotifications
 
 struct TodayView: View {
     var openCalendar: () -> Void = {}
@@ -51,6 +52,11 @@ private struct TodayContent: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
+                // Avviso della build TestFlight in scadenza.
+                if let beta = BetaExpiry.current, beta.isExpiring(at: today) {
+                    BetaExpiryCard(beta: beta, today: today)
+                }
+
                 // Solo la scheda principale si aggiorna col passare dei minuti.
                 TimelineView(.everyMinute) { timeline in
                     if let hero = heroEntry(byDay: byDay, now: timeline.date) {
@@ -109,6 +115,69 @@ private struct TodayContent: View {
         entries.lazy
             .filter { $0.date >= interval.start && $0.date < interval.end }
             .reduce(0) { $0 + $1.totalWorkedMinutes }
+    }
+}
+
+// MARK: - Scadenza beta
+
+/// Avvisa che la build TestFlight sta per scadere e propone le notifiche di promemoria.
+private struct BetaExpiryCard: View {
+    let beta: BetaExpiry
+    let today: Date
+
+    @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var status: UNAuthorizationStatus?
+
+    private var title: String {
+        beta.daysLeft(at: today) > 0
+            ? "Questa versione scade il \(beta.dayText)"
+            : "Questa versione sta per scadere"
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange)
+            }
+            .font(.headline)
+
+            Text("Apri TestFlight e tocca Aggiorna. Dopo la scadenza Turni non si apre e la sveglia potrebbe non suonare. Non eliminare l'app: perderesti i dati.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            Button("Apri TestFlight") { openURL(AppLinks.testFlight) }
+                .buttonStyle(.borderedProminent)
+                .frame(minHeight: 44)
+
+            if status == .notDetermined {
+                Button("Avvisami con una notifica") {
+                    Task {
+                        await ChallengeNotification.requestAuthorization()
+                        await BetaExpiry.refreshReminders()
+                        await loadStatus()
+                    }
+                }
+                .frame(minHeight: 44)
+            } else if status == .denied {
+                Button("Consenti le notifiche in Impostazioni") {
+                    if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
+                }
+                .frame(minHeight: 44)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardBackground()
+        .task(id: scenePhase) { await loadStatus() }
+    }
+
+    private func loadStatus() async {
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        status = settings.authorizationStatus
     }
 }
 

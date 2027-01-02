@@ -48,6 +48,11 @@ struct AlarmView: View {
                     Task {
                         await center.requestAuthorization()
                         center.requestSync()
+                        // Versione di prova: servono anche le notifiche per gli avvisi di scadenza.
+                        if BetaExpiry.current != nil {
+                            await ChallengeNotification.requestAuthorization()
+                            await BetaExpiry.refreshReminders()
+                        }
                     }
                 }
             })
@@ -62,7 +67,8 @@ struct AlarmView: View {
             } else if center.settings.isEnabled, center.authorization == .denied {
                 Text("Senza il permesso di iOS nessuna sveglia può suonare.").foregroundStyle(.red)
             } else {
-                Text("Suona in base al turno segnato nel calendario, anche in silenzioso.")
+                Text("Suona in base al turno segnato nel calendario, anche in silenzioso."
+                     + (BetaExpiry.current != nil ? " Versione di prova: consenti anche le notifiche, così Turni ti avvisa prima che scada." : ""))
             }
         }
     }

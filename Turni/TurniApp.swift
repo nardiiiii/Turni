@@ -5,6 +5,7 @@ import SwiftUI
 @main
 struct TurniApp: App {
     @State private var container: ModelContainer?
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         let opened = Self.openContainer()
@@ -25,6 +26,10 @@ struct TurniApp: App {
             }
             .environment(\.locale, .it)
             .environment(\.calendar, .app)
+            // Gli avvisi seguono la versione installata, anche se i dati non si aprono.
+            .onChange(of: scenePhase, initial: true) { _, phase in
+                if phase == .active { Task { await BetaExpiry.refreshReminders() } }
+            }
         }
         .backgroundTask(.appRefresh(AlarmRefresh.identifier)) {
             await AlarmRefresh.run()
@@ -44,13 +49,13 @@ struct TurniApp: App {
     }
 }
 
-/// Rinnovo periodico delle sveglie quando l'app non viene aperta.
+/// Rinnovo periodico delle sveglie e degli avvisi beta quando l'app non viene aperta.
 @MainActor
 enum AlarmRefresh {
     nonisolated static let identifier = "app.turni.alarms"
 
     static func schedule() {
-        guard AlarmCenter.shared.settings.isEnabled else { return }
+        guard AlarmCenter.shared.settings.isEnabled || BetaExpiry.current != nil else { return }
         let request = BGAppRefreshTaskRequest(identifier: identifier)
         request.earliestBeginDate = .now.addingTimeInterval(12 * 3600)
         try? BGTaskScheduler.shared.submit(request)
@@ -58,6 +63,7 @@ enum AlarmRefresh {
 
     static func run() async {
         schedule()
+        await BetaExpiry.refreshReminders()
         await AlarmCenter.shared.requestSync().value
     }
 }

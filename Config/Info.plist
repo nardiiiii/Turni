@@ -13,6 +13,8 @@
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>TurniBetaBuildDate</key>
+	<string>$(BETA_BUILD_DATE)</string>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>app.turni.alarms</string>

@@ -82,6 +82,18 @@ B1, B2 e R1 sono risolti. Il simulatore non prova: pulsante stop, blocco schermo
 
 T015 è chiusa con la conferma del titolare. Prima del caricamento (T039) restano le 10 ripetizioni di SC-003 e SC-004 e le prove non riferite: calcoli disattivati e notifiche negate.
 
+## Esito della US2 (2027-01-02)
+
+Test automatici: 27 su 27. Build Release riuscita. Prove sul simulatore iPhone 15 Pro (iOS 27.2), installando le versioni una sopra l'altra:
+
+| Versione installata | Avviso in Oggi | Notifiche programmate |
+|---------------------|----------------|-----------------------|
+| Beta creata 80 giorni prima | "Questa versione scade il 12 gennaio" | 7 e 2 giorni prima; quella dei 14 era già passata |
+| Aggiornamento creato oggi | Non previsto | 14, 7 e 2 giorni prima del 2 aprile; le precedenti sono sparite |
+| Versione normale, senza data | Nessuno | Nessuna |
+
+B7 è risolto. Non provati: arrivo effettivo delle notifiche nel giorno previsto, permesso negato e apertura di TestFlight (assente sul simulatore). Si verificano con il gruppo interno (T040).
+
 ## Da verificare dal titolare
 
 - Iscrizione all'Apple Developer Program.
